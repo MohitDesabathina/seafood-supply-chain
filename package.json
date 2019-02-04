@@ -1,0 +1,24 @@
+{
+  "name": "harbor-trace",
+  "version": "0.1.0",
+  "private": true,
+  "main": "chaincode/index.cjs",
+  "engines": {
+    "node": "24.22.3"
+  },
+  "scripts": {
+    "start": "fabric-chaincode-node start",
+    "test": "node --test test/*.test.cjs"
+  },
+  "dependencies": {
+    "fabric-contract-api": "2.5.8",
+    "fabric-shim": "2.5.8",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@grpc/grpc-js": "1.14.7",
+    "@hyperledger/fabric-gateway": "1.13.0",
+    "esbuild": "0.28.2"
+  }
+}
