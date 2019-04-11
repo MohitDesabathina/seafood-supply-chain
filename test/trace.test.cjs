@@ -49,3 +49,41 @@ test("custody boundaries, same-request retries and sensor threshold",async t=>{
   await assert.rejects(s.db.trace(3,"LOT-1"),/Forbidden/);
 });
 
+test("split and merge conserve grams and recall reaches sold and in-transit siblings",async t=>{
+  const s=setup(t);
+  for(const id of ["A01","B01"]){await s.land(id);await s.move(id);}
+  await s.land("OTHER");
+  const process=(inputs,outputs)=>s.act(2,{op:"process",inputs,outputs});
+  await assert.rejects(process(["A01","A01"],{X01:200}),/Invalid/);
+  await assert.rejects(process(["A01"],{X01:90}),/Weight/);
+  await assert.rejects(process(["A01"],{X01:40,B01:60}),/Duplicate/);
+  assert.equal((await s.db.list(2)).length,2);
+  await process(["A01"],{X01:40,Y01:60});
+  await assert.rejects(process(["A01"],{Z01:100}),/Inactive/);
+  await process(["X01","B01"],{M01:120,N01:20});
+  await s.move("Y01",3,2);
+  await s.act(3,{op:"sell",id:"Y01"});
+  await s.act(2,{op:"offer",id:"N01",to:3});
+  const trace=await s.db.trace(2,"M01");
+  assert.equal(trace.impact,undefined);
+  const first=(await s.db.trace(0,"M01")).impact;
+  assert.deepEqual(first.totals,{sold:60,pending:20,held:120});
+  assert.equal(first.lots.length,3);
+  await s.act(2,{op:"read",id:"M01",tenths:44});
+  await assert.rejects(s.act(0,{op:"recall",id:"M01",revision:first.revision}),/scope changed/);
+  assert.equal((await s.db.list(0)).some(l=>l.recalled),false);
+  const final=(await s.db.trace(0,"Y01")).impact;
+  assert.notEqual(final.revision,first.revision);
+  assert.equal(final.revision,(await s.db.trace(0,"M01")).impact.revision);
+  assert.deepEqual(trace.origins,["A01","B01"]);
+  assert.deepEqual(trace.affected,["A01","B01","M01","N01","X01","Y01"]);
+  await assert.rejects(s.act(2,{op:"recall",id:"M01"}),/Forbidden/);
+  await s.act(0,{op:"recall",id:"M01",revision:final.revision});
+  s.restart();
+  const rows=await s.db.list(0);
+  assert.equal(rows.filter(r=>r.recalled).length,6);
+  assert.equal(rows.find(r=>r.id==="Y01").state,"Sold");
+  assert.equal(rows.find(r=>r.id==="OTHER").recalled,false);
+  await assert.rejects(s.act(3,{op:"accept",id:"N01"}),/Recalled/);
+  await assert.rejects(s.act(2,{op:"sell",id:"M01"}),/Recalled/);
+});
