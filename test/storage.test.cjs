@@ -65,3 +65,13 @@ test("second output failure rolls back parent and first output",async()=>{
   }finally{writer.close();db.close();}
 });
 
+test("corrupt, unrelated and future-version files remain unchanged",()=>{
+  for(const sql of ["","CREATE TABLE other(value TEXT)","PRAGMA user_version=100"]){
+    const path=fixture();
+    if(!sql)writeFileSync(path,"broken".repeat(1000));
+    else{const db=new DatabaseSync(path);db.exec(sql);db.close();}
+    const before=readFileSync(path);
+    assert.throws(()=>open(path));
+    assert.deepEqual(readFileSync(path),before);
+  }
+});
