@@ -10,3 +10,5 @@ Run node scripts/benchmark.cjs under the app-local Node 24.22.3. See [raw timing
 | Four-lot recall | 100 | 9.582 | 10.816 | 13.263 |
 
 Nearest-rank percentiles. The script asserts 400 recalled records at completion. These figures apply to many small components. They do not measure a single 1,000-node recall or a production Fabric network.
+
+The committed JSON is a snapshot. A new run writes `.runtime/perf-*/samples.json` in a separate directory.

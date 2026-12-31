@@ -1,3 +1,5 @@
+> **Historical development log.** Checkpoints, pending tasks and artifact paths refer to the local builds described below. Files mentioned here may be absent from this checkout. See the [README](README.md) for usage instructions and notes on reconstructed dates.
+
 # App 06
 
 Building. Inspected approval row and portfolio. No previous directory. Get-Command found no Docker, Podman, nerdctl, peer or orderer. Standard Docker Desktop executable absent. wsl.exe --list --quiet exited 1 reporting WSL is not installed. System-wide installs are outside scope. No network endorsement or ordering result.

@@ -1,5 +1,9 @@
 # Seafood Supply Chain
 
+Trace a synthetic seafood lot through custody changes, processing and sale. The chaincode follows linked lots to identify the scope of a recall while avoiding duplicate weight totals for processed inputs.
+
+[Implementation](chaincode/index.cjs) · [Tests](test/trace.test.cjs) · [Specification](SPEC.md) · [Screenshot](docs/processor-light.png)
+
 In Recall desk, choose **Review recall**. Sold, pending and in-custody weights count each terminal lot once.
 Processed inputs and siblings remain in the freeze scope. The ledger checks the reviewed revision again
 when you confirm. A new reading or custody event requires a fresh review. The original unversioned
@@ -27,3 +31,7 @@ The UI uses SQLite only. The separate Gateway integration requires Docker and an
 ## Evidence
 
 S1–S4 are covered by test/trace.test.cjs and test/storage.test.cjs. S5 uses test/http.test.cjs, scripts/browser.mjs and the screenshots in docs. S6 adds scripts/recovery.cjs and scripts/launcher.ps1. S7 requires scripts/network.cjs and remains blocked. See BENCHMARK.md for local measurements and THIRD-PARTY.md for licensing.
+
+## Project history
+
+Some Git dates represent reconstructed portfolio milestones and may differ from actual development dates. [Development notes](STATUS.md) record local checks and limitations.
