@@ -1,6 +1,6 @@
 # Seafood Supply Chain
 
-App 06, 2019 portfolio period. Implementation began December 2026. Synthetic traceability lab using Node, JavaScript Hyperledger Fabric chaincode and React. All temperature rules are fictional testing thresholds. No real product safety, legal or regulatory claims.
+Synthetic traceability lab using Node, JavaScript Hyperledger Fabric chaincode and React. All temperature rules are fictional testing thresholds. No real product safety, legal or regulatory claims.
 
 ## Scope and acceptance
 
