@@ -6,7 +6,7 @@ Trace a synthetic seafood lot through custody changes, processing and sale. The 
 
 [Regression test](https://github.com/MohitDesabathina/seafood-supply-chain/blob/635d8df46eb18d82e94980503808d9e6c5bce98f/test/trace.test.cjs#L52) · Trace a recall through split and merged lots and check that the total weight is conserved.
 
-> **Project history.** Published on GitHub in December 2026. The commit history includes reconstructed milestones. [Development notes](STATUS.md) explain the dates and the scope of the tests.
+> **Project history.** The [traceability specification](https://github.com/MohitDesabathina/seafood-supply-chain/blob/1c7bbdca8e81f63b1ec49383a0b369bec1a43df5/SPEC.md#L3) identifies 2019 as a portfolio period and December 2026 as the start of implementation. Commit dates include reconstructed milestones. Published on GitHub in December 2026. [Development notes](STATUS.md) explain the dates and the scope of the tests.
 
 In Recall desk, choose **Review recall**. Sold, pending and in-custody weights count each terminal lot once.
 Processed inputs and siblings remain in the freeze scope. The ledger checks the reviewed revision again
