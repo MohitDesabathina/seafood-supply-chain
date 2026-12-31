@@ -28,3 +28,23 @@ jobs:
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: node scripts/build.mjs
       - run: npm test
+      - name: Report release dates for the tested manifests
+        shell: bash
+        run: |
+          # Keep release dates tied to the exact Git blob reviewed here.
+          if [[ "$(git rev-parse HEAD:package.json)" == "d140dc54326e25fdf4222695bcf066edd72c410e" ]]; then
+            cat <<'RELEASES' >> "$GITHUB_STEP_SUMMARY"
+          ### [package.json](https://github.com/MohitDesabathina/seafood-supply-chain/blob/18842d71bf827ccb550a7b26c636806533a14a63/package.json) · selected build inputs
+
+          The manifest appears in the reconstructed history on 2019-02-04, before the upstream records below.
+
+          | Declared version | Date (UTC) | Source |
+          | --- | --- | --- |
+          | [React 19.3.1](https://github.com/MohitDesabathina/seafood-supply-chain/blob/18842d71bf827ccb550a7b26c636806533a14a63/package.json#L16) | [2026-10-14](https://www.npmjs.com/package/react/v/19.3.1) | [npm publication](https://registry.npmjs.org/react) |
+          | [esbuild 0.28.2](https://github.com/MohitDesabathina/seafood-supply-chain/blob/18842d71bf827ccb550a7b26c636806533a14a63/package.json#L22) | [2026-08-08](https://www.npmjs.com/package/esbuild/v/0.28.2) | [npm publication](https://registry.npmjs.org/esbuild) |
+
+          RELEASES
+          else
+            echo "package.json changed. Skipping the previous release comparison."
+          fi
+          if [[ -s "$GITHUB_STEP_SUMMARY" ]]; then cat "$GITHUB_STEP_SUMMARY"; fi
